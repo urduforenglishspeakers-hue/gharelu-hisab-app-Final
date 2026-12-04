@@ -53,56 +53,56 @@ jobs:
               f.write(content)
 
           gradle_props = """org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G
-android.useAndroidX=true
-android.enableJetifier=true
-"""
+          android.useAndroidX=true
+          android.enableJetifier=true
+          """
           with open("android/gradle.properties", "w", encoding="utf-8") as f:
               f.write(gradle_props)
 
           build_gradle_kts = """plugins {
-    id("com.android.application")
-    id("kotlin-android")
-    id("dev.flutter.flutter-gradle-plugin")
-}
+              id("com.android.application")
+              id("kotlin-android")
+              id("dev.flutter.flutter-gradle-plugin")
+          }
 
-android {
-    namespace = "com.daniyal.gharelu_hisab"
-    compileSdk = 37
-    ndkVersion = flutter.ndkVersion
+          android {
+              namespace = "com.daniyal.gharelu_hisab"
+              compileSdk = 37
+              ndkVersion = flutter.ndkVersion
 
-    compileOptions {
-        isCoreLibraryDesugaringEnabled = true
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
+              compileOptions {
+                  isCoreLibraryDesugaringEnabled = true
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
+              kotlinOptions {
+                  jvmTarget = JavaVersion.VERSION_17.toString()
+              }
 
-    defaultConfig {
-        applicationId = "com.daniyal.gharelu_hisab"
-        minSdk = 23
-        targetSdk = 37
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
-    }
+              defaultConfig {
+                  applicationId = "com.daniyal.gharelu_hisab"
+                  minSdk = 23
+                  targetSdk = 37
+                  versionCode = flutter.versionCode
+                  versionName = flutter.versionName
+              }
 
-    buildTypes {
-        release {
-            signingConfig = signingConfigs.getByName("debug")
-        }
-    }
-}
+              buildTypes {
+                  release {
+                      signingConfig = signingConfigs.getByName("debug")
+                  }
+              }
+          }
 
-flutter {
-    source = "../.."
-}
+          flutter {
+              source = "../.."
+          }
 
-dependencies {
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
-}
-"""
+          dependencies {
+              coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+          }
+          """
           with open("android/app/build.gradle.kts", "w", encoding="utf-8") as f:
               f.write(build_gradle_kts)
 
@@ -113,16 +113,10 @@ dependencies {
               with open(kt_file, "w", encoding="utf-8") as f:
                   f.write("""package com.daniyal.gharelu_hisab
 
-import io.flutter.embedding.android.FlutterFragmentActivity
+          import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterFragmentActivity()
-""")
-
-          print("--- Verified build.gradle.kts ---")
-          with open("android/app/build.gradle.kts", "r", encoding="utf-8") as f:
-              for line in f:
-                  if any(k in line for k in ["compileSdk", "minSdk", "targetSdk", "isCoreLibraryDesugaringEnabled", "desugar_jdk_libs"]):
-                      print(line.rstrip())
+          class MainActivity : FlutterFragmentActivity()
+          """)
           EOF
 
       - name: Install dependencies
