@@ -37,20 +37,21 @@ jobs:
           import os, glob
 
           manifest_path = "android/app/src/main/AndroidManifest.xml"
-          with open(manifest_path, "r", encoding="utf-8") as f:
-              content = f.read()
+          if os.path.exists(manifest_path):
+              with open(manifest_path, "r", encoding="utf-8") as f:
+                  content = f.read()
 
-          perms = """
-              <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
-              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-              <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
-              <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-              <uses-permission android:name="android.permission.VIBRATE"/>
-          """
-          if "USE_BIOMETRIC" not in content:
-              content = content.replace("<application", perms + "\n    <application")
-          with open(manifest_path, "w", encoding="utf-8") as f:
-              f.write(content)
+              perms = """
+                  <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+                  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+                  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+                  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+                  <uses-permission android:name="android.permission.VIBRATE"/>
+              """
+              if "USE_BIOMETRIC" not in content:
+                  content = content.replace("<application", perms + "\n    <application")
+              with open(manifest_path, "w", encoding="utf-8") as f:
+                  f.write(content)
 
           gradle_props = """org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G
           android.useAndroidX=true
